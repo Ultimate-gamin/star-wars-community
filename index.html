@@ -1,13 +1,163 @@
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId} {
-      allow create: if request.auth != null
-        && request.auth.uid == userId
-        && request.resource.data.role == "MEMBER";
-      allow read: if request.auth != null
-        && request.auth.uid == userId;
-      allow update, delete: if false;
-    }
-  }
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAR WARS COMMUNITY</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#080d1c;color:white;
+ font-family:Arial,sans-serif;text-align:center;
 }
+header{
+ padding:25px 15px;background:#101a35;
+ border-bottom:2px solid #00d9ff;
+}
+.logo{font-size:30px;font-weight:bold;color:#00d9ff}
+nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+nav a,.btn{
+ color:white;text-decoration:none;padding:11px 17px;
+ border-radius:8px;background:#17294b;border:1px solid #00d9ff;
+ cursor:pointer;font-weight:bold;
+}
+nav a:hover,.btn:hover{background:#00bce0;color:#06101e}
+.hero{padding:75px 15px 55px;background:linear-gradient(135deg,#101a35,#17103a)}
+h1{font-size:38px;color:#00d9ff}
+h2{color:#00d9ff}
+section{padding:45px 15px;max-width:950px;margin:auto}
+.card{
+ background:#111c35;border:1px solid #263d68;
+ border-radius:14px;padding:25px;margin:15px auto;
+ max-width:650px;box-shadow:0 0 18px #00d9ff18;
+}
+.ip{font-size:22px;color:#00eaff;font-weight:bold}
+input{
+ display:block;width:100%;padding:13px;margin:12px 0;
+ border-radius:7px;border:1px solid #00d9ff;
+ background:#080d1c;color:white;font-size:16px;
+}
+button{font-size:15px}
+footer{padding:25px;background:#101a35;color:#aab8d5}
+.snow{
+ position:fixed;top:-20px;color:white;
+ pointer-events:none;animation:fall linear infinite;z-index:5;
+}
+@keyframes fall{to{transform:translateY(110vh)}}
+.hidden{display:none}
+.rule{text-align:left;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">★ STAR WARS ★</div>
+ <div>COMMUNITY • CS 1.6</div>
+ <nav>
+  <a href="#home">Начало</a>
+  <a href="#server">Сървър</a>
+  <a href="#rules">Правила</a>
+  <a href="#account">Вход / Регистрация</a>
+  <a href="https://discord.gg/Ef29SBRNQ" target="_blank">Discord</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <h1>STAR WARS COMMUNITY</h1>
+ <p>Добре дошли в нашата CS 1.6 общност!</p>
+ <p>Приятелска атмосфера • Игри • Забавление</p>
+ <a class="btn" href="#server">КЪМ СЪРВЪРА</a>
+</div>
+
+<section id="server">
+ <h2>🎮 НАШИЯТ СЪРВЪР</h2>
+ <div class="card">
+  <h3>★ Star-Wars # Dust2 - RespawN|RankS ★</h3>
+  <p class="ip">45.144.155.6:27033</p>
+  <button class="btn" onclick="copyIP()">КОПИРАЙ IP</button>
+  <p>Dust2 • Respawn • Rank System • Класации</p>
+ </div>
+</section>
+
+<section id="rules">
+ <h2>📜 ПРАВИЛА НА ОБЩНОСТТА</h2>
+ <div class="card rule">
+  <p>1. Уважавайте всички играчи.</p>
+  <p>2. Забранени са обидите и тормозът.</p>
+  <p>3. Не използвайте хакове и забранени програми.</p>
+  <p>4. Не рекламирайте други сървъри без разрешение.</p>
+  <p>5. Спазвайте указанията на администраторите.</p>
+  <p>6. Забавлявайте се и играйте честно!</p>
+ </div>
+</section>
+
+<section id="account">
+ <h2>👤 ПОТРЕБИТЕЛСКИ ПРОФИЛ</h2>
+ <div class="card" id="loginBox">
+  <h3>Вход / Регистрация</h3>
+  <input id="username" placeholder="Потребителско име">
+  <input id="email" type="email" placeholder="Имейл">
+  <input id="password" type="password" placeholder="Парола">
+  <button class="btn" onclick="demoAccount()">ВХОД / РЕГИСТРАЦИЯ</button>
+  <p id="message"></p>
+  <small>Демонстрационен екран. Профилите още не се записват.</small>
+ </div>
+ <div class="card hidden" id="profileBox">
+  <h3>Моят профил</h3>
+  <p id="profileName"></p>
+  <p>Роля: <strong>MEMBER</strong></p>
+  <button class="btn" onclick="logout()">ИЗХОД</button>
+ </div>
+</section>
+
+<section>
+ <h2>💬 ПРИСЪЕДИНИ СЕ КЪМ НАС</h2>
+ <div class="card">
+  <p>Стани част от STAR WARS COMMUNITY!</p>
+  <a class="btn" href="https://discord.gg/Ef29SBRNQ" target="_blank">ВЛЕЗ В DISCORD</a>
+ </div>
+</section>
+
+<footer>
+ © 2026 STAR WARS COMMUNITY<br>
+ Всички права запазени.
+</footer>
+
+<script>
+function copyIP(){
+ navigator.clipboard.writeText("45.144.155.6:27033");
+ alert("IP адресът е копиран!");
+}
+function demoAccount(){
+ const name=document.getElementById("username").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const msg=document.getElementById("message");
+ if(!name||!email||!password){
+  msg.textContent="Попълни всички полета!";
+  return;
+ }
+ if(password.length<6){
+  msg.textContent="Паролата трябва да е поне 6 символа.";
+  return;
+ }
+ msg.textContent="Това е демонстрация. Реалната регистрация още не е активирана.";
+}
+function logout(){
+ document.getElementById("profileBox").classList.add("hidden");
+ document.getElementById("loginBox").classList.remove("hidden");
+}
+for(let i=0;i<30;i++){
+ const s=document.createElement("div");
+ s.className="snow";
+ s.textContent="❄";
+ s.style.left=Math.random()*100+"%";
+ s.style.animationDuration=(5+Math.random()*8)+"s";
+ s.style.animationDelay=Math.random()*8+"s";
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
